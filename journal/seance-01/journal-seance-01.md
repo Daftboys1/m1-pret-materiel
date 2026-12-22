@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU003134 |
 | **Nom et prénom** | RAHARIMANANA Manda Niavo|
 | **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Durée réelle** | 18:14|
+| **Dépôt public** |https://github.com/Daftboys1/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 18:37|
 
 ---
 
