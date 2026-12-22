@@ -18,8 +18,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
 | Tests responsive | ☐ | ☐ | ☐ | ☐ |
@@ -43,12 +43,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse :dit au téléphone d'utiliser la vraie largeur de son écran
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
-
+> Réponse :name est le nom de la donnée envoyée avec le formulaire,id identifie un champ de façon unique
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
 > Réponse :
@@ -149,8 +148,8 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
 | Tests responsive | ☐ | ☐ | ☐ | ☐ |
