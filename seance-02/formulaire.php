@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // À toi : un prepare + execute avec
         // UPDATE equipements SET etat = ... WHERE id = ?
         $pdo->commit();
-        header('Location: liste.php');
+        header('Location: detail.php?id=' . $equipement);
         exit;
     }
 }

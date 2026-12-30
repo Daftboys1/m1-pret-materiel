@@ -1,3 +1,25 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$id = (int) ($_GET['id'] ?? 0);
+$req = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC');
+$req->execute([$id]);
+$prets = $req->fetchAll();
+$req = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+$req->execute([$id]);
+$eq = $req->fetch();
+
+if (!$eq) {
+    http_response_code(404);
+}
+$couleurs = [
+    'Disponible' => 'success',
+    'Prêté'      => 'warning',
+    'En panne'   => 'danger',
+];
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -26,22 +48,28 @@
 
     <main class="container my-4">
         <a href="liste.html">← Retour à la liste</a>
-
-        <div class="card my-3">
-            <div class="card-body">
-            <h1 class="h4">
-                VP-001 · Vidéoprojecteur
-                <span class="badge text-bg-success">Disponible</span>
-            </h1>
-            <p>Salle B12 · acheté en 2023</p>
-            <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+        <?php if (!$eq): ?>
+        <div class="alert alert-danger mt-3">Équipement introuvable.</div>
+        <?php else: ?>
+            <div class="card my-3">
+                <div class="card-body">
+                <h1 class="h4">
+                   <?= e($eq['reference']) ?> <?= e($eq['designation']) ?>
+                    <span class="badge text-bg-success">Disponible</span>
+                </h1>
+                <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+                </div>
             </div>
-        </div>
+        <?php endif; ?>
 
         <h2 class="h5">Historique des prêts</h2>
         <ul>
-            <li>Rakoto · 12/11 → 14/11</li>
-            <li>Rasoa · 03/11 → 05/11</li>
+            <?php foreach ($prets as $pret): ?>
+                <li>
+                    <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+                    <?php if ($pret['date_retour_effective']): ?>(rendu le <?= e($pret['date_retour_effective']) ?>)<?php endif; ?>
+                </li>
+            <?php endforeach; ?>
         </ul>
     </main>
 
