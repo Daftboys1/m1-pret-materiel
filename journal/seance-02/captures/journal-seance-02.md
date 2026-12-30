@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 30/12, 15:50 | 1 | `schema.sql`, `inc/db.php` et `init.php` complétés, base créée avec 4 équipements | `php init.php` ne trouvait pas le fichier, puis erreur SQL `unrecognized token` | Fichier `init.php` mis dans `seance-02`, puis accents graves copiés par erreur effacés de `schema.sql` |
+| 30/12, 16:20 | 2 | `liste.php` affiche les équipements de la base avec une boucle `foreach` | je n'avais pas remarquer la fonction dans db.php | Bloc PHP placé avant `<!DOCTYPE html>`,  page vérifiée sur `localhost:8000` |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :Il n'y a pas de différence de résultat : <?= ... ?> est le raccourci de <?php echo ... ?>. (int) convertit l'id en nombre entier, donc on est sûr de ne mettre qu'un nombre dans le lien
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
