@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse :Quand j'appuie sur F5, seule la liste se recharge : le prêt n'est pas enregistré deux fois. Sans la redirection, F5 renverrait le formulaire, et le prêt pourrait être enregistré en double.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |  4 messages : nom, e-mail, date de sortie et date de retour | Oui |
+| E-mail invalide |message « L'e-mail n'est pas valide. », les autres valeurs restent dans le formulaire | Oui |
+| Retour antérieur à la sortie | message « Le retour ne peut pas être avant la sortie. » | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Retour sur la liste, l'équipement passe à « Prêté » | Oui |
+| Actualisation (F5) après enregistrement | La liste se recharge, pas de deuxième prêt | Oui 
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |message « Cet équipement n'est pas disponible. », prêt refusé | Oui |
 
 ---
 

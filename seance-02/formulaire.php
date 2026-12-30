@@ -1,3 +1,40 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$disponibles = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY designation")->fetchAll();
+$erreurs = [];
+$equipement = (int) ($_POST['equipement'] ?? $_GET['equipement'] ?? 0);
+$emprunteur = trim($_POST['emprunteur'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$date_sortie = trim($_POST['date_sortie'] ?? '');
+$date_retour = trim($_POST['date_retour'] ?? '');
+$remarques = trim($_POST['remarques'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($emprunteur === '') {
+        $erreurs[] = 'Le nom est obligatoire.';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'e-mail n'est pas valide.";
+    }
+    if (!in_array($equipement, array_column($disponibles, 'id'))) {
+        $erreurs[] = "Cet équipement n'est pas disponible.";
+    }
+    // À toi : date de sortie vide, date de retour vide,
+    // et retour avant la sortie ($date_retour < $date_sortie)
+
+    if (empty($erreurs)) {
+        $pdo->beginTransaction();
+        $req = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)');
+        $req->execute([$equipement, $emprunteur, $email, $date_sortie, $date_retour, $remarques]);
+        // À toi : un prepare + execute avec
+        // UPDATE equipements SET etat = ... WHERE id = ?
+        $pdo->commit();
+        header('Location: liste.php');
+        exit;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -27,25 +64,29 @@
 
   <main class="container my-4">
     <h1>Nouveau prêt</h1>
+    <?php if ($erreurs): ?>
+      <div class="alert alert-danger"><ul>
+        <?php foreach ($erreurs as $erreur): ?><li><?= e($erreur) ?></li><?php endforeach; ?>
+      </ul></div>
+    <?php endif; ?>
     <form action="#" method="post">
 
       <div class="mb-3">
         <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
-        <input type="text" id="emprunteur" name="emprunteur" class="form-control" required>
+        <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= e($emprunteur) ?>" required>
       </div>
 
       <div class="mb-3">
         <label for="email" class="form-label">E-mail</label>
-        <input type="email" id="email" name="email" class="form-control" required>
+        <input type="email" id="email" name="email" class="form-control" value="<?= e($email) ?>" required>
       </div>
 
       <div class="mb-3">
         <label for="equipement" class="form-label">Équipement</label>
         <select id="equipement" name="equipement" class="form-select">
-          <option value="VP-001">Vidéoprojecteur</option>
-          <option value="PC-001">Ordinateur portable</option>
-          <option value="TE-001">Telephone</option>
-          <option value="TB-001">Tablette</option>
+          <?php foreach ($disponibles as $eq): ?>
+            <option value="<?= (int) $eq['id'] ?>" <?= $eq['id'] == $equipement ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
+          <?php endforeach; ?>
           <!-- compléter avec vos équipements -->
         </select>
       </div>
@@ -53,11 +94,11 @@
       <div class="row">
         <div class="col-md-6 mb-3">
           <label for="date_sortie" class="form-label">Date de sortie</label>
-          <input type="date" id="date_sortie" name="date_sortie" class="form-control" required>
+          <input type="date" id="date_sortie" name="date_sortie" class="form-control" value="<?= e($date_sortie) ?>" required>
         </div>
         <div class="col-md-6 mb-3">
           <label for="date_retour" class="form-label">Retour prévu</label>
-          <input type="date" id="date_retour" name="date_retour" class="form-control" required>
+          <input type="date" id="date_retour" name="date_retour" class="form-control" value="<?= e($date_retour) ?>" required>
         </div>
       </div>
 
