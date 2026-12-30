@@ -50,7 +50,7 @@ Une ligne par étape, remplie pendant le travail.
 > Réponse :name est le nom de la donnée envoyée avec le formulaire,id identifie un champ de façon unique
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse :Le menu se replie en dessous de 992 px : les liens disparaissent et le bouton ☰ apparaît. C'est la classe navbar-expand-lg qui règle ça, parce que lg correspond à 992 px.
 
 ---
 
