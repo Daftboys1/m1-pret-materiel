@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU003134 |
 | **Nom et prénom** | RAHARIMANANA Manda Niavo|
 | **Date** | |
-| **Durée réelle** | 18:14|
+| **Durée réelle** |2h|
 | **Dépôt public** |https://github.com/Daftboys1/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | 18:37|
+| **Dernier commit** ||
 
 ---
 
@@ -32,13 +32,11 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
-
+| 22/12, 18:15 | 1 | Trous de `liste.html` remplis, 3 équipements ajoutés | Je ne comprenais pas où ajouter les lignes ni quoi mettre dans les trous | Copié le bloc `<tr>` et utilisé la liste des balises avec leur sens |
+| 22/12, 18:45 | 2 | `formulaire.html` complété, équipements ajoutés dans la liste | Trouver les 4 attributs manquants | [ton test] |
+| 30/12, 11:30 | 3 | Bootstrap ajouté : menu, tableau, pastilles, formulaire | `<div>` fermé trop tôt et bouton vide | Relu les balises et corrigé |
+| 30/12, 12:00 | 4 | [nombre] captures à 360, 768 et 1280 px | Comprendre les 2 nombres de la taille d'écran | Le premier est la largeur, seule utile ici |
+| 30/12, 12:25 | 5 | `detail.html` construit avec une carte Bootstrap | Passer du dessin au code | `<main>`  [ton test] |
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
